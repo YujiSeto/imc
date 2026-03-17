@@ -1,7 +1,9 @@
 import { useState } from "react";
 import styles from "./App.module.css";
-import poweredImage from "./assets/powered.png";
-import { parse } from "path";
+import imcImage from "./assets/imc.png";
+import { GridItem } from "./components/GridItem";
+
+import { levels, calculateImc } from "./helpers/imc";
 
 const App = () => {
   const [heightField, setHeightField] = useState<number>(0);
@@ -16,12 +18,6 @@ const App = () => {
 
   return (
     <div className={styles.main}>
-      <header>
-        <div className={styles.headerContainer}>
-          <img src={poweredImage} alt="" width={50} />
-          <div className={styles.powered}>powered by YujiSeto</div>
-        </div>
-      </header>
       <div className={styles.container}>
         <div className={styles.leftSide}>
           <h1>Calcule o seu IMC.</h1>
@@ -44,8 +40,22 @@ const App = () => {
           />
           <button onClick={handleCalculateButton}>Calcular</button>
         </div>
-        <div className={styles.rightSide}>...</div>
+        <div className={styles.rightSide}>
+          <div className={styles.grid}>
+            {levels.map((item, key) => (
+              <GridItem key={key} item={item} />
+            ))}
+          </div>
+        </div>
       </div>
+      <footer>
+        <div className={styles.footerContainer}>
+          <img src={imcImage} alt="" width={50} />
+          <div className={styles.powered}>
+            powered by <a href="https://yujiseto.github.io/">YujiSeto</a>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 };
